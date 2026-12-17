@@ -12,6 +12,29 @@ body{margin:0;background:#1C120D}
 a{color:#F4E8D6}a:hover{color:#E4B04A}
 .grain{background-image:repeating-radial-gradient(circle at 0 0,rgba(244,232,214,.035) 0 1px,transparent 1px 5px)}
 .grainlight{background-image:repeating-radial-gradient(circle at 0 0,rgba(28,18,13,.05) 0 1px,transparent 1px 5px)}
+.f{display:grid;gap:18px}
+.f label{display:grid;gap:8px;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;letter-spacing:0;text-transform:none;font-weight:500;padding:13px 15px;border-radius:14px;width:100%;box-sizing:border-box;min-width:0}
+.f textarea{min-height:120px;resize:vertical}
+.f .row{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.f .check{display:flex;gap:12px;align-items:flex-start;text-transform:none;letter-spacing:0;font-weight:500;font-size:15px;line-height:1.5}
+.f .check input{width:20px;height:20px;flex:none;margin:2px 0 0;padding:0}
+.f .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.f button{justify-self:start;font:inherit;font-size:16px;font-weight:700;padding:16px 30px;border:0;border-radius:999px;cursor:pointer}
+.f button:disabled{opacity:.6;cursor:default}
+.f [data-status]{margin:0;padding:14px 18px;border-radius:14px;font-size:16px;font-weight:500}
+.f [data-status]:empty{display:none}
+.f input:focus,.f select:focus,.f textarea:focus,.f button:focus-visible{outline:3px solid #E8552A;outline-offset:2px}
+.f-light label{color:#1C120D}
+.f-light input,.f-light select,.f-light textarea{background:#FFF8EE;color:#1C120D;border:2px solid #1C120D}
+.f-light button{background:#1C120D;color:#F4E8D6}
+.f-light [data-status]{background:#1C120D;color:#F4E8D6}
+.f-dark label{color:#E9D9C2}
+.f-dark input,.f-dark select,.f-dark textarea{background:#2A1A12;color:#F4E8D6;border:1px solid #7A5A46}
+.f-dark input::placeholder,.f-dark textarea::placeholder{color:#B39A80}
+.f-dark button{background:#E8552A;color:#1C120D}
+.f-dark [data-status]{background:#F4E8D6;color:#1C120D}
+.f-dark .check{color:#F4E8D6}
 </style>
 </head>
 <body>
@@ -53,7 +76,7 @@ a{color:#F4E8D6}a:hover{color:#E4B04A}
 <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #A63A16">Brands &amp; casting</p>
 <h3 style="margin: 0; font-size: 26px; line-height: 1.2">Faces that sell hair and product</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A3A30">Salons, hair-care lines, beauty brands and production teams: tell us the look, we send matched talent with current digitals.</p>
-<a href="mailto:jfromsfbay@gmail.com?subject=Talent%20brief" style="margin-top: auto; color: #A63A16; font-weight: 700; text-decoration: none">Send a brief →</a>
+<a href="#book-form" style="margin-top: auto; color: #A63A16; font-weight: 700; text-decoration: none">Send a brief →</a>
 </article>
 <article id="agencies" style="background: #FFF8EE; border: 2px solid #1C120D; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #A63A16">Agencies</p>
@@ -82,7 +105,7 @@ a{color:#F4E8D6}a:hover{color:#E4B04A}
 <div><dt style="font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #C9AE8E">Based in</dt><dd style="margin: 4px 0 0; font-weight: 700">San Francisco Bay Area</dd></div>
 <div><dt style="font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #C9AE8E">Best for</dt><dd style="margin: 4px 0 0; font-weight: 700">Hair, product, commercial</dd></div>
 </dl>
-<a href="mailto:jfromsfbay@gmail.com?subject=T.%20Page%20digitals%20request" style="align-self: flex-start; padding: 14px 26px; border: 2px solid #F4E8D6; color: #F4E8D6; font-weight: 700; text-decoration: none; border-radius: 999px">Request his digitals</a>
+<a href="#book-form" data-talent="t-page" style="align-self: flex-start; padding: 14px 26px; border: 2px solid #F4E8D6; color: #F4E8D6; font-weight: 700; text-decoration: none; border-radius: 999px">Request his digitals</a>
 </div>
 </section>
 
@@ -94,20 +117,46 @@ a{color:#F4E8D6}a:hover{color:#E4B04A}
 <li style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: Anton, Impact, sans-serif; font-size: 56px; line-height: 1">02</span><strong style="font-size: 22px">Get matched talent</strong><span style="font-size: 16px; line-height: 1.6">We send options with current digitals, stats and availability.</span></li>
 <li style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: Anton, Impact, sans-serif; font-size: 56px; line-height: 1">03</span><strong style="font-size: 22px">Book and shoot</strong><span style="font-size: 16px; line-height: 1.6">We confirm details with you and the talent, then you're on set.</span></li>
 </ol>
+<form id="book-form" class="f f-light" data-table="site_inquiries" data-ok="Thanks! We got your request and will reply within one business day." style="background: #FFF8EE; border: 2px solid #1C120D; border-radius: 28px; padding: clamp(22px, 5vw, 36px); max-width: 880px; width: 100%; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 40px; line-height: 1; text-transform: uppercase">Send a brief</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A3A30">We reply within one business day.</p>
+</div>
+<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="row"><label>Your name<input name="name" required maxlength="200" autocomplete="name"></label><label>Company<input name="company" maxlength="200" autocomplete="organization"></label></div>
+<div class="row"><label>Email<input name="email" type="email" required maxlength="320" autocomplete="email"></label><label>Phone<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label></div>
+<div class="row"><label>Talent<select name="talent"><option value="">Not sure yet</option><option value="t-page">T. Page</option></select></label><label>Job type<select name="job_type"><option value="">Choose</option><option>Editorial</option><option>E-commerce</option><option>Campaign</option><option>Hair show / education</option><option>UGC / social</option><option>Other</option></select></label></div>
+<div class="row"><label>Shoot date<input name="job_date" type="date"></label><label>Budget (optional)<input name="budget" maxlength="100"></label></div>
+<label>Usage<input name="usage" maxlength="500" placeholder="e.g. Instagram + web, 1 year"></label>
+<label>Details<textarea name="message" required maxlength="5000" placeholder="Location, hours, the look you need"></textarea></label>
+<button type="submit">Send request</button>
+<p data-status role="status" aria-live="polite"></p>
+</form>
 </div>
 </section>
 
-<section id="join" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section id="join" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(48px, 6vw, 80px); line-height: 0.95; text-transform: uppercase">Want to be <span style="color: #E8552A">repped?</span></h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E9D9C2">Send us a few recent, unfiltered photos and the basics. We reply to every complete application.</p>
-</div>
-<ul style="flex: 1 1 400px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 17px">
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E9D9C2">Send us a few recent, unfiltered photos and the basics. We reply to every application. 18+ only, and we never charge talent to apply or to join.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 17px">
 <li style="padding: 16px 20px; border: 1px solid #5A3E2E; border-radius: 16px">4–6 digitals: front, profile, full length, smiling</li>
-<li style="padding: 16px 20px; border: 1px solid #5A3E2E; border-radius: 16px">Height, city and your Instagram</li>
+<li style="padding: 16px 20px; border: 1px solid #5A3E2E; border-radius: 16px">Share them as links: Google Drive, Dropbox or Instagram posts</li>
 <li style="padding: 16px 20px; border: 1px solid #5A3E2E; border-radius: 16px">The kind of work you want: hair, beauty, commercial</li>
-<li style="list-style: none"><a href="mailto:jfromsfbay@gmail.com?subject=Representation%20application" style="display: inline-block; padding: 16px 28px; background: #E8552A; color: #1C120D; font-weight: 700; text-decoration: none; border-radius: 999px">Apply now</a></li>
 </ul>
+</div>
+<form id="apply-form" class="f f-dark" data-table="talent_applications" data-ok="Thanks for applying! Check your email: we'll confirm what we got and anything we still need." style="flex: 1 1 520px; min-width: 0">
+<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="row"><label>Full name<input name="name" required maxlength="200" autocomplete="name"></label><label>Email<input name="email" type="email" required maxlength="320" autocomplete="email"></label></div>
+<div class="row"><label>Age<input name="age" type="number" min="18" max="99" required inputmode="numeric"></label><label>Height (ft)<input name="height_ft" type="number" min="4" max="7" required inputmode="numeric"></label><label>Height (in)<input name="height_in" type="number" min="0" max="11" inputmode="numeric"></label></div>
+<div class="row"><label>City<input name="city" maxlength="120" autocomplete="address-level2"></label><label>Instagram<input name="ig" maxlength="100" placeholder="@handle"></label></div>
+<div class="row" style="grid-template-columns: repeat(auto-fit, minmax(96px, 1fr))"><label>Chest<input name="chest" maxlength="10"></label><label>Waist<input name="waist" maxlength="10"></label><label>Hips<input name="hips" maxlength="10"></label><label>Inseam<input name="inseam" maxlength="10"></label><label>Shoe<input name="shoe" maxlength="10"></label></div>
+<label>Photo links (one per line, at least two)<textarea name="photos" required placeholder="https://..."></textarea></label>
+<label>Anything else<textarea name="message" maxlength="3000" style="min-height: 90px"></textarea></label>
+<label class="check"><input type="checkbox" name="consent" required> I'm 18 or older, these photos are of me, and BoomModed can contact me about representation.</label>
+<button type="submit">Apply now</button>
+<p data-status role="status" aria-live="polite"></p>
+</form>
 </section>
 
 <footer id="contact" style="border-top: 1px solid #5A3E2E">
@@ -123,5 +172,7 @@ a{color:#F4E8D6}a:hover{color:#E4B04A}
 </div>
 </footer>
 </div>
+<script>window.SITE={"endpoint": "https://lpiamucgkbtpjtyplcae.supabase.co", "key": "sb_publishable_6nhyl4XNIma7c71k-V803g_fbLJdth7", "tenant": "d700c5fe-4bd0-4abd-ae57-fdf339596874", "email": "jfromsfbay@gmail.com"};</script>
+<script src="forms.js" defer></script>
 </body>
 </html>
