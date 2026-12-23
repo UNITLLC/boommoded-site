@@ -5,6 +5,13 @@
   function v(f, n) { var e = f.elements[n]; if (!e) return ""; return e.type === "checkbox" ? e.checked : String(e.value).trim(); }
   function n(x) { var i = parseInt(x, 10); return isNaN(i) ? null : i; }
   function z(x) { return x === "" ? null : x; }
+  // Accepts links pasted without https:// ("drive.google.com/...") and drops stray commas and brackets around them.
+  function links(x) {
+    return String(x).split(/\s+/).map(function (u) {
+      u = u.replace(/^[<(,;]+/, "").replace(/[>),;]+$/, "");
+      return /^https?:\/\//i.test(u) ? u : /^[a-z0-9-]+(\.[a-z0-9-]+)+\/\S+$/i.test(u) ? "https://" + u : "";
+    }).filter(Boolean).slice(0, 12);
+  }
 
   var build = {
     site_inquiries: function (f) {
@@ -24,7 +31,7 @@
         tenant_id: S.tenant, name: v(f, "name"), email: v(f, "email"),
         ig_handle: z(String(v(f, "ig")).replace(/^@/, "")), age: n(v(f, "age")),
         height_in: ft === null ? null : ft * 12 + inch, city: z(v(f, "city")), measurements: m,
-        photo_links: String(v(f, "photos")).split(/\s+/).filter(function (u) { return /^https?:\/\//.test(u); }).slice(0, 12),
+        photo_links: links(v(f, "photos")),
         message: z(v(f, "message")), guardian_confirmed: false, consent: !!v(f, "consent")
       };
     }
@@ -45,7 +52,7 @@
       if (v(f, "website")) return; // honeypot: bots fill hidden fields
       var table = f.getAttribute("data-table"), body = build[table](f);
       if (table === "talent_applications" && body.photo_links.length < 1) {
-        out.textContent = "Please add at least one photo link that starts with https://";
+        out.textContent = "Please add a link to your photos, like https://drive.google.com/...";
         return;
       }
       b.disabled = true; out.textContent = "Sending...";
