@@ -18,18 +18,26 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="BoomModed: Talent with motion. Bay Area models for hair, beauty and commercial work.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Anton';font-weight:400;font-display:swap;src:url(fonts/anton-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-weight:400;font-display:swap;src:url(fonts/dm-sans-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-weight:500;font-display:swap;src:url(fonts/dm-sans-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-weight:700;font-display:swap;src:url(fonts/dm-sans-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:#1C120D}
-a{color:#F4E8D6}a:hover{color:#E4B04A}
+a{color:#F4E8D6}
+@media (hover:hover){a:hover{color:#E4B04A}}
 .grain{background-image:repeating-radial-gradient(circle at 0 0,rgba(244,232,214,.035) 0 1px,transparent 1px 5px)}
 .grainlight{background-image:repeating-radial-gradient(circle at 0 0,rgba(28,18,13,.05) 0 1px,transparent 1px 5px)}
-.f{display:grid;gap:18px}
+.f{display:grid;gap:22px}
 .f label{display:grid;gap:8px;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
 .f input,.f select,.f textarea{font:inherit;font-size:16px;letter-spacing:0;text-transform:none;font-weight:500;padding:13px 15px;border-radius:14px;width:100%;box-sizing:border-box;min-width:0}
 .f textarea{min-height:120px;resize:vertical}
-.f .row{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.f .row{display:grid;gap:22px 16px;align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.f .three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .f .check{display:flex;gap:12px;align-items:flex-start;text-transform:none;letter-spacing:0;font-weight:500;font-size:15px;line-height:1.5}
 .f .check input{width:20px;height:20px;flex:none;margin:2px 0 0;padding:0}
 .f .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
@@ -48,9 +56,18 @@ a{color:#F4E8D6}a:hover{color:#E4B04A}
 .f-dark button{background:#E8552A;color:#1C120D}
 .f-dark [data-status]{background:#F4E8D6;color:#1C120D}
 .f-dark .check{color:#F4E8D6}
+/* iPhones force their own size and padding on date boxes and dropdowns until the native look is turned off */
+.f select,.f input[type=date],.f button{-webkit-appearance:none;appearance:none}
+.f select,.f input[type=date]{height:51px}
+.f input::-webkit-date-and-time-value{margin:0;text-align:left}
+.f select{padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231C120D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px}
+@supports (-webkit-touch-callout:none){.f input[type=date]{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%231C120D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1.5' y='3' width='15' height='13.5' rx='2.5'/%3E%3Cpath d='M1.5 7.5h15M5.5 1v3.5M12.5 1v3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;background-size:18px}}
 .site-nav{margin-left:auto}
-.res:hover{background:#E4B04A;color:#1C120D}
+@media (hover:hover){.res:hover{background:#E4B04A;color:#1C120D}}
 @media (max-width:900px){.site-nav{order:3;flex-basis:100%;margin-left:0}}
+/* Safari draws these rings one by one, which makes phones stutter while scrolling: keep them for desktop browsers that handle them */
+@media (max-width:900px){.grain,.grainlight{background-image:none}}
+@supports (font:-apple-system-body){.grain,.grainlight{background-image:none}}
 </style>
 </head>
 <body>
@@ -70,7 +87,7 @@ a{color:#F4E8D6}a:hover{color:#E4B04A}
 
 <section id="top" style="max-width: 1240px; margin: 0 auto; padding: 48px 32px 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #E4B04A">San Francisco · Oakland · The East Bay</p>
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #E4B04A">San Francisco · Oakland · The&nbsp;East&nbsp;Bay</p>
 <h1 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(64px, 9vw, 128px); line-height: 0.92; text-transform: uppercase">Talent with <span style="color: #E8552A">moTION.</span></h1>
 <p style="margin: 0; max-width: 540px; font-size: 20px; line-height: 1.55; color: #E9D9C2">BoomModed manages Bay Area models for hair, beauty and commercial work. Real texture, real presence, ready for camera.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
@@ -112,7 +129,7 @@ a{color:#F4E8D6}a:hover{color:#E4B04A}
 </section>
 
 <section id="talent" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-<img src="images/t-page-featured.webp" alt="T. Page in front of a blue wall, natural curls in the sun" loading="lazy" decoding="async" style="flex: 1 1 380px; min-width: 0; aspect-ratio: 4 / 5; border-radius: 28px; display: block; object-fit: cover; width: 100%; height: auto; object-fit: cover">
+<img src="images/t-page-featured.webp" alt="T. Page in front of a blue wall, natural curls in the sun" loading="eager" fetchpriority="low" decoding="async" style="flex: 1 1 380px; min-width: 0; aspect-ratio: 4 / 5; border-radius: 28px; display: block; object-fit: cover; width: 100%; height: auto; object-fit: cover">
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #E4B04A">Featured talent</p>
 <h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(56px, 7vw, 96px); line-height: 0.95; text-transform: uppercase">T. Page</h2>
@@ -161,12 +178,12 @@ a{color:#F4E8D6}a:hover{color:#E4B04A}
 <li style="padding: 16px 20px; border: 1px solid #5A3E2E; border-radius: 16px">Put them in one Google Drive or Dropbox folder, set to "anyone with the link can view"</li>
 <li style="padding: 16px 20px; border: 1px solid #5A3E2E; border-radius: 16px">The kind of work you want: hair, beauty, commercial</li>
 </ul>
-<a href="resources.html#digitals" style="align-self: flex-start; color: #E4B04A; font-weight: 700">First time shooting digitals? Use our checklist →</a>
+<a href="resources.html#digitals" style="align-self: flex-start; color: #E4B04A; font-weight: 700">First time shooting digitals? Use our checklist&nbsp;→</a>
 </div>
 <form id="apply-form" class="f f-dark" data-table="talent_applications" data-ok="Thanks for applying! Check your email, and your spam folder, for a note confirming what we got and anything we still need." style="flex: 1 1 520px; min-width: 0">
 <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="row"><label>Full name<input name="name" required="" maxlength="200" autocomplete="name"></label><label>Email<input name="email" type="email" required="" maxlength="320" autocomplete="email"></label></div>
-<div class="row"><label>Age<input name="age" type="number" min="18" max="99" required="" inputmode="numeric"></label><label>Height (ft)<input name="height_ft" type="number" min="4" max="7" required="" inputmode="numeric"></label><label>Height (in)<input name="height_in" type="number" min="0" max="11" inputmode="numeric"></label></div>
+<div class="row three"><label>Age<input name="age" type="number" min="18" max="99" required="" inputmode="numeric"></label><label>Height (ft)<input name="height_ft" type="number" min="4" max="7" required="" inputmode="numeric"></label><label>Height (in)<input name="height_in" type="number" min="0" max="11" inputmode="numeric"></label></div>
 <div class="row"><label>City<input name="city" maxlength="120" autocomplete="address-level2"></label><label>Instagram<input name="ig" maxlength="100" placeholder="@handle"></label></div>
 <div class="row" style="grid-template-columns: repeat(auto-fit, minmax(96px, 1fr))"><label>Chest<input name="chest" maxlength="10"></label><label>Waist<input name="waist" maxlength="10"></label><label>Hips<input name="hips" maxlength="10"></label><label>Inseam<input name="inseam" maxlength="10"></label><label>Shoe<input name="shoe" maxlength="10"></label></div>
 <label>Photo link (one shared folder, or one link per photo)<textarea name="photos" required="" placeholder="https://..."></textarea></label>
