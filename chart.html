@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://lpiamucgkbtpjtyplcae.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Your chart — BoomModed</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="wrap top">
+<a class="logo" href="./">BOOM<b>MODED</b></a>
+<a href="resources.html">Resources</a>
+</header>
+<main class="wrap">
+<p id="loading" class="soft" role="status">Opening your chart...</p>
+<noscript><p class="say bad">Your chart needs JavaScript. Turn it on in your browser settings, then reload.</p></noscript>
+
+<section id="problem" class="stack" hidden>
+<h1 id="problem-title">This link doesn't open a chart</h1>
+<p id="problem-text" class="soft">Open the link in your BoomModed confirmation email again, and make sure you get all of it. Haven't applied yet? You get a chart when you do.</p>
+<div class="actions"><button id="retry" class="btn" type="button" hidden>Try again</button><a class="btn line" href="./#join">Apply to BoomModed</a></div>
+</section>
+
+<div id="ready" hidden>
+<section class="stack">
+<h1 id="title">Your chart</h1>
+<p class="soft">Where your application stands with us, and every other agency you apply to. This link is private, so save it and don't share it.</p>
+</section>
+</div>
+
+<section id="chart-box" class="panel" aria-labelledby="title" hidden>
+<table class="chart" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Agency</th><th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col">Sent</th><th role="columnheader" scope="col">Next step</th><th role="columnheader" scope="col"><span class="sr">Edit</span></th></tr></thead>
+<tbody id="rows" role="rowgroup"></tbody>
+</table>
+</section>
+<p id="say" class="say" role="status" aria-live="polite"></p>
+
+<section id="form-box" class="panel" aria-labelledby="form-title" hidden>
+<form id="form" class="f" novalidate>
+<h2 id="form-title">Add an agency</h2>
+<div class="two">
+<label>Agency<input name="agency" maxlength="120" required autocomplete="off"></label>
+<label>Where to apply (optional)<input name="apply_at" maxlength="300" autocomplete="off" autocapitalize="none" placeholder="Link or email"></label>
+</div>
+<div class="two">
+<label>Status<select name="status"></select></label>
+<label>Date sent<input name="sent" type="date" min="2000-01-01" max="2100-01-01"></label>
+</div>
+<label>Notes (optional)<textarea name="notes" maxlength="500"></textarea></label>
+<div class="actions"><button class="btn" type="submit">Add to my chart</button><button id="cancel" class="btn line" type="button" hidden>Cancel</button><button id="remove" class="btn plain" type="button" hidden>Remove from my chart</button></div>
+</form>
+</section>
+<p id="foot" class="small" hidden>BoomModed can see what you add here, so we don't send you to the same agency twice. If an agency says not to follow up, set it to Followed up. <a href="privacy.html">Privacy policy</a></p>
+</main>
+<script src="chart.js" defer data-endpoint="https://lpiamucgkbtpjtyplcae.supabase.co" data-key="sb_publishable_6nhyl4XNIma7c71k-V803g_fbLJdth7"></script>
+</body>
+</html>
