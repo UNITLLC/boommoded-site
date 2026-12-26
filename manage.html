@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://lpiamucgkbtpjtyplcae.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Application — BoomModed</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="wrap top">
+<a class="logo" href="./">BOOM<b>MODED</b></a>
+<a href="./">Home</a>
+</header>
+<main class="wrap">
+<p id="loading" class="soft" role="status">Opening the application...</p>
+<section id="problem" class="stack" hidden>
+<h1 id="problem-title">This link doesn't open an application</h1>
+<p id="problem-text" class="soft">Open it again from your "New application" email or the Friday digest.</p>
+<button id="retry" class="btn" type="button" hidden>Try again</button>
+</section>
+<section id="head" class="stack" hidden>
+<h1 id="title">Application</h1>
+<p id="sub" class="soft"></p>
+</section>
+<section id="card" class="panel" aria-labelledby="title" hidden>
+<dl id="facts" class="facts"></dl>
+<form id="form" class="f" novalidate>
+<fieldset><legend>Set their status</legend><div id="picks" class="picks"></div></fieldset>
+<label id="need" hidden>What do you need? One per line<textarea name="missing" maxlength="1600"></textarea></label>
+<p id="hint"></p>
+<div class="actions"><button class="btn" type="submit">Save</button><a id="mail" class="btn line" href="#">Email them</a></div>
+</form>
+</section>
+<p id="say" class="say" role="status" aria-live="polite"></p>
+<p id="foot" class="small" hidden>Only you have this link. Anyone with it can change this person's status, so don't forward the email it came in.</p>
+</main>
+<script src="manage.js" defer data-endpoint="https://lpiamucgkbtpjtyplcae.supabase.co" data-key="sb_publishable_6nhyl4XNIma7c71k-V803g_fbLJdth7"></script>
+</body>
+</html>
