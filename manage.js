@@ -8,12 +8,12 @@
   var STATUS = [
     ["reviewing", "Reviewing", "Their chart says you're looking at their photos and stats."],
     ["needs_info", "Need something", "Their chart lists what you need. Email them too, so they know to look."],
-    ["digitals", "Digitals booked", "Their chart tells them to watch their email for the details, so send those."],
+    ["digitals", "Digitals booked", "Their chart says you're taking new photos of them and to watch their email for the day and place, so send those."],
     ["signed", "Signed", "Their chart says Signed, and they're added to your roster so you can submit them to agencies. Agencies you send them to show on their chart."],
     ["declined", "Not a fit", "Their chart says it's not a fit right now and thanks them for applying."]
   ];
   var LABEL = { received: "Received" };
-  var ROW = { not_started: "not started", submitted: "submitted", followed_up: "followed up", meeting: "meeting", signed: "signed", passed: "passed" };
+  var ROW = { not_started: "not started", submitted: "submitted", followed_up: "followed up", meeting: "meeting", signed: "signed", passed: "said no" };
 
   function token() { var k = location.hash.slice(1).trim(); return /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(k) ? k : null; }
   function call(fn, args) {

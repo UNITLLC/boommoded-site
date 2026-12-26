@@ -6,17 +6,17 @@
   var $ = function (id) { return document.getElementById(id); };
   var form = $("form"), rows = $("rows"), chart = null, editing = null, busy = false;
 
-  var STATUS = [["not_started", "Not started"], ["submitted", "Submitted"], ["followed_up", "Followed up"], ["meeting", "Meeting"], ["signed", "Signed"], ["passed", "Passed"]];
+  var STATUS = [["not_started", "Not started"], ["submitted", "Submitted"], ["followed_up", "Followed up"], ["meeting", "Meeting"], ["signed", "Signed"], ["passed", "Said no"]];
   var LABEL = { replied: "Replied", no_reply: "No reply" };
   STATUS.forEach(function (s) { LABEL[s[0]] = s[1]; });
   // What each stage of the BoomModed row says
   var US = {
-    received: ["Received", "Nothing to do. We'll look at your photos and stats."],
+    received: ["Received", "We have your application and will look at your photos and stats next. Nothing to do right now."],
     needs_info: ["We need something", "Reply to our email with:"],
-    reviewing: ["Reviewing", "We're looking at your photos and stats now."],
-    digitals: ["Digitals booked", "Watch your email for the details."],
-    signed: ["Signed", "You're with us. Agencies we send you to show up below."],
-    declined: ["Not a fit right now", "Thank you for applying. Keep going with the others."]
+    reviewing: ["Reviewing", "We're looking at your photos and stats. Nothing to do right now."],
+    digitals: ["Digitals booked", "We're taking new photos of you. Watch your email for the day and place."],
+    signed: ["Signed", "You're with BoomModed now. When we submit you to an agency, it's added below."],
+    declined: ["Not a fit right now", "Thank you for applying. Keep going with other agencies."]
   };
   var FOLLOW_UP = 21, APPLY_AGAIN = 90, DAY = 86400000;
 
@@ -70,7 +70,7 @@
       ["c-next", [u[1], chart.missing.length ? el("ul", null, chart.missing.map(function (m) { return el("li", null, m); })) : null]], ["c-edit", null]]));
     chart.sent.forEach(function (r) {
       list.push(row("", [["c-name", [r.agency, el("span", { class: "note" }, "Sent by BoomModed")]], ["c-status", pill(r.status)], ["c-sent", nice(day(r.sent))],
-        ["c-next", r.status === "submitted" ? "Nothing to do. We'll follow up." : r.status === "replied" ? "We'll be in touch about it." : r.status === "signed" ? "Done" : "Closed for now"], ["c-edit", null]]));
+        ["c-next", r.status === "submitted" ? "Nothing to do. We'll follow up." : r.status === "replied" ? "They wrote back. We'll be in touch about it." : r.status === "signed" ? "Done" : "Nothing to do. We may try them again later."], ["c-edit", null]]));
     });
     chart.mine.forEach(function (r) {
       var pick = el("select", { class: "status s-" + r.status, "aria-label": "Status for " + r.agency }, STATUS.map(function (s) { return el("option", { value: s[0] }, s[1]); }));
@@ -126,7 +126,7 @@
   function quick(r, pick) {
     var was = r.status, n = Object.assign({}, r, { status: pick.value });
     if (was === "not_started" && n.status === "submitted" && !n.sent) n.sent = iso(new Date());
-    var p = run(function () { return save(n); }, r.agency + " is now " + LABEL[n.status] + ".");
+    var p = run(function () { return save(n); }, r.agency + " is now set to \"" + LABEL[n.status] + "\".");
     if (p) p.then(function (ok) { if (!ok) pick.value = was; else if (editing && editing.id === r.id) open(null); });
   }
 

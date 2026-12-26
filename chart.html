@@ -33,7 +33,7 @@
 <div id="ready" hidden>
 <section class="stack">
 <h1 id="title">Your chart</h1>
-<p class="soft">Where your application stands with us, and every other agency you apply to. This link is private, so save it and don't share it.</p>
+<p class="soft">See where your application to BoomModed stands, and keep track of any other agencies you apply to. Check back any time. This link is private, so save it and don't share it.</p>
 </section>
 </div>
 
@@ -47,7 +47,8 @@
 
 <section id="form-box" class="panel" aria-labelledby="form-title" hidden>
 <form id="form" class="f" novalidate>
-<h2 id="form-title">Add an agency</h2>
+<div class="lead"><h2 id="form-title">Add an agency</h2>
+<p>This is only for keeping track. It doesn't send them your application.</p></div>
 <div class="two">
 <label>Agency<input name="agency" maxlength="120" required autocomplete="off"></label>
 <label>Where to apply (optional)<input name="apply_at" maxlength="300" autocomplete="off" autocapitalize="none" placeholder="Link or email"></label>
@@ -60,7 +61,7 @@
 <div class="actions"><button class="btn" type="submit">Add to my chart</button><button id="cancel" class="btn line" type="button" hidden>Cancel</button><button id="remove" class="btn plain" type="button" hidden>Remove from my chart</button></div>
 </form>
 </section>
-<p id="foot" class="small" hidden>BoomModed can see what you add here, so we don't send you to the same agency twice. If an agency says not to follow up, set it to Followed up. <a href="privacy.html">Privacy policy</a></p>
+<p id="foot" class="small" hidden>BoomModed can see what you add here, so we don't send you to an agency you've already tried. If an agency asks you not to follow up, set it to "Followed up" and your chart stops reminding you. <a href="privacy.html">Privacy policy</a></p>
 </main>
 <script src="chart.js" defer data-endpoint="https://lpiamucgkbtpjtyplcae.supabase.co" data-key="sb_publishable_6nhyl4XNIma7c71k-V803g_fbLJdth7"></script>
 </body>
